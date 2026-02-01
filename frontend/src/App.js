@@ -5,6 +5,7 @@ import axios from "axios";
 import { CookieProvider } from "@/context/CookieContext";
 import { CookieBanner } from "@/components/CookieBanner";
 import { CookiePreferences } from "@/components/CookiePreferences";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -53,6 +54,7 @@ function App() {
         </BrowserRouter>
         <CookieBanner />
         <CookiePreferences />
+        <CookieSettingsButton />
       </div>
     </CookieProvider>
   );

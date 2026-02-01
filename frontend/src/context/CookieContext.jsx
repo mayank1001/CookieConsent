@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import axios from 'axios';
 
 const CookieContext = createContext();
 
@@ -11,6 +12,8 @@ export const useCookie = () => {
 };
 
 const COOKIE_CONSENT_KEY = 'daphub_cookie_consent';
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 export const CookieProvider = ({ children }) => {
   const [showBanner, setShowBanner] = useState(false);
@@ -38,6 +41,16 @@ export const CookieProvider = ({ children }) => {
     }
   }, []);
 
+  const sendConsentToBackend = async (newPreferences) => {
+    try {
+      await axios.post(`${API}/cookie-consent`, {
+        preferences: newPreferences,
+      });
+    } catch (error) {
+      console.error('Failed to save consent to backend:', error);
+    }
+  };
+
   const saveConsent = (newPreferences) => {
     const consentData = {
       preferences: newPreferences,
@@ -47,6 +60,9 @@ export const CookieProvider = ({ children }) => {
     setPreferences(newPreferences);
     setConsentGiven(true);
     setShowBanner(false);
+    
+    // Send to backend for compliance tracking
+    sendConsentToBackend(newPreferences);
   };
 
   const acceptAll = () => {
