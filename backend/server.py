@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
 from datetime import datetime, timezone
+from models import CookieConsent, CookieConsentCreate
 
 
 ROOT_DIR = Path(__file__).parent
@@ -65,6 +66,47 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# Cookie Consent Endpoints
+@api_router.post("/cookie-consent", response_model=CookieConsent)
+async def save_cookie_consent(request: Request, input: CookieConsentCreate):
+    """Save user's cookie consent preferences for GDPR/CCPA compliance"""
+    consent_dict = input.model_dump()
+    
+    # Add IP and User-Agent if not provided
+    if not consent_dict.get('ip_address'):
+        consent_dict['ip_address'] = request.client.host if request.client else None
+    if not consent_dict.get('user_agent'):
+        consent_dict['user_agent'] = request.headers.get('user-agent')
+    
+    consent_obj = CookieConsent(**consent_dict)
+    
+    # Convert to dict and serialize datetime to ISO string for MongoDB
+    doc = consent_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    _ = await db.cookie_consents.insert_one(doc)
+    return consent_obj
+
+
+@api_router.get("/cookie-consent/stats")
+async def get_cookie_consent_stats():
+    """Get aggregated statistics about cookie consent choices"""
+    total = await db.cookie_consents.count_documents({})
+    
+    analytics_accepted = await db.cookie_consents.count_documents(
+        {"preferences.analytics": True}
+    )
+    marketing_accepted = await db.cookie_consents.count_documents(
+        {"preferences.marketing": True}
+    )
+    
+    return {
+        "total_consents": total,
+        "analytics_acceptance_rate": round((analytics_accepted / total * 100) if total > 0 else 0, 2),
+        "marketing_acceptance_rate": round((marketing_accepted / total * 100) if total > 0 else 0, 2),
+    }
 
 # Include the router in the main app
 app.include_router(api_router)
