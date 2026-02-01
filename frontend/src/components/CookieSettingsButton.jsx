@@ -13,7 +13,7 @@ export const CookieSettingsButton = () => {
       variant="outline"
       size="sm"
       onClick={openPreferences}
-      className="fixed bottom-4 right-4 z-40 shadow-lg"
+      className="fixed bottom-4 right-4 z-[9999] shadow-lg"
       data-testid="cookie-settings-button"
       title="Cookie Settings"
     >

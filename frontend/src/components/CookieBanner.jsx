@@ -9,7 +9,7 @@ export const CookieBanner = () => {
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-50 animate-in slide-in-from-bottom-full duration-500 ease-out"
+      className="fixed bottom-0 left-0 right-0 z-[9999] animate-in slide-in-from-bottom-full duration-500 ease-out"
       data-testid="cookie-banner"
     >
       <div className="bg-background/95 backdrop-blur-md border-t border-border shadow-[0_-4px_24px_rgba(0,0,0,0.05)]">
