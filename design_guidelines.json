@@ -1,0 +1,123 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "DAP Hub Cookie Consent",
+      "archetype": "Gallery Minimalist",
+      "core_values": ["Transparency", "Clarity", "Aesthetic Integrity"],
+      "tone": "Professional, Unobtrusive, Respectful"
+    },
+    "typography": {
+      "font_family": {
+        "primary": "Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        "secondary": "Inter, sans-serif"
+      },
+      "weights": {
+        "regular": "400",
+        "medium": "500",
+        "semibold": "600",
+        "bold": "700"
+      },
+      "usage": {
+        "headings": "font-primary font-semibold tracking-tight text-foreground",
+        "body": "font-secondary font-regular text-muted-foreground leading-relaxed",
+        "buttons": "font-primary font-medium tracking-wide uppercase text-xs"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": "hsl(var(--background))",
+        "foreground": "hsl(var(--foreground))",
+        "primary": "hsl(var(--primary))",
+        "primary_foreground": "hsl(var(--primary-foreground))",
+        "muted": "hsl(var(--muted))",
+        "muted_foreground": "hsl(var(--muted-foreground))",
+        "border": "hsl(var(--border))"
+      },
+      "usage": {
+        "banner_bg": "bg-background/95 backdrop-blur-md",
+        "banner_text": "text-foreground",
+        "button_primary": "bg-primary text-primary-foreground hover:bg-primary/90",
+        "button_secondary": "bg-transparent border border-input hover:bg-accent hover:text-accent-foreground",
+        "button_ghost": "hover:bg-accent hover:text-accent-foreground",
+        "toggle_active": "data-[state=checked]:bg-primary"
+      }
+    },
+    "spacing": {
+      "banner_padding": "p-6 md:p-8",
+      "modal_padding": "p-6",
+      "gap_standard": "gap-4",
+      "gap_wide": "gap-6 md:gap-8"
+    },
+    "layout": {
+      "banner": {
+        "position": "fixed bottom-0 left-0 right-0 z-50",
+        "structure": "flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-t border-border shadow-[0_-4px_24px_rgba(0,0,0,0.05)]",
+        "max_width": "max-w-7xl mx-auto"
+      },
+      "preferences_modal": {
+        "width": "sm:max-w-[500px]",
+        "structure": "grid gap-6"
+      }
+    },
+    "motion": {
+      "banner_entrance": "animate-in slide-in-from-bottom-full duration-500 ease-out",
+      "modal_entrance": "animate-in fade-in zoom-in-95 duration-200",
+      "hover_lift": "transition-transform duration-200 hover:-translate-y-0.5"
+    },
+    "components": {
+      "CookieBanner": {
+        "path": "/app/frontend/src/components/CookieBanner.jsx",
+        "description": "Main consent banner displayed on first visit.",
+        "features": ["Accept All", "Reject All", "Manage Preferences"],
+        "style": "Fixed bottom, glassmorphism effect, minimal aesthetic"
+      },
+      "CookiePreferences": {
+        "path": "/app/frontend/src/components/CookiePreferences.jsx",
+        "description": "Modal for granular consent management.",
+        "features": ["Essential (Locked)", "Analytics (Toggle)", "Marketing (Toggle)"],
+        "style": "Clean dialog, switch toggles, clear descriptions"
+      },
+      "ui_primitives": {
+        "Button": "/app/frontend/src/components/ui/button.jsx",
+        "Dialog": "/app/frontend/src/components/ui/dialog.jsx",
+        "Switch": "/app/frontend/src/components/ui/switch.jsx",
+        "Label": "/app/frontend/src/components/ui/label.jsx",
+        "Card": "/app/frontend/src/components/ui/card.jsx"
+      }
+    },
+    "accessibility": {
+      "contrast": "Ensure 4.5:1 for text",
+      "keyboard_nav": "Focus trap in modal, logical tab order in banner",
+      "aria_labels": "Clear labels for all toggles and buttons"
+    }
+  },
+  "implementation_steps": [
+    {
+      "step": 1,
+      "description": "Create CookieContext for global state management",
+      "file": "/app/frontend/src/context/CookieContext.jsx"
+    },
+    {
+      "step": 2,
+      "description": "Implement CookiePreferences modal using Dialog and Switch components",
+      "file": "/app/frontend/src/components/CookiePreferences.jsx"
+    },
+    {
+      "step": 3,
+      "description": "Implement CookieBanner component with entrance animations",
+      "file": "/app/frontend/src/components/CookieBanner.jsx"
+    },
+    {
+      "step": 4,
+      "description": "Integrate into main App layout",
+      "file": "/app/frontend/src/App.js"
+    }
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for this specific task; stick to flat, clean surfaces.",
+    "Ensure the banner does not block critical navigation on mobile.",
+    "Use 'Manrope' font class if available, otherwise fallback gracefully.",
+    "All interactive elements must have data-testid attributes.",
+    "Copy should be conversational but professional (e.g., 'Your privacy is our priority' vs 'Cookie Policy')."
+  ]
+}
